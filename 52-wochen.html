@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<script>if(location.protocol==="http:"&&/hamsterfrei\.de$/.test(location.hostname))location.replace("https://hamsterfrei.de"+location.pathname+location.search+location.hash)</script>
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>52-Wochen-Challenge: Tabelle zum Abhaken (gratis) · Hamsterfrei</title>
+<meta name="description" content="Gratis 52-Wochen-Spar-Challenge zum Abhaken oder Ausdrucken: 1.378 € in einem Jahr, mit Umdreh-Trick für einen entspannten Dezember.">
+<link rel="icon" href="hamster.png">
+<style>
+@font-face{font-family:"Fredoka";src:url(fonts/fredoka-latin.woff2) format("woff2");font-weight:300 700;font-display:swap}
+@font-face{font-family:"Nunito Sans";src:url(fonts/nunito-latin.woff2) format("woff2");font-weight:200 1000;font-display:swap}
+:root{--cream:#FFF8EC;--ink:#101A2B;--text:#3A2618;--muted:#7A6352;--line:#EAD9BD;--green:#23885A;--red:#C8473A;--yellow:#FFD23F}
+*{box-sizing:border-box}
+body{margin:0;background:var(--cream);color:var(--text);font-family:"Nunito Sans",system-ui,sans-serif;font-size:17px;line-height:1.5;-webkit-font-smoothing:antialiased}
+.in{max-width:860px;margin:0 auto;padding:0 max(16px,env(safe-area-inset-left,0px))}
+header{padding:14px 0}
+header a{display:inline-flex;align-items:center;gap:8px;text-decoration:none;color:var(--text);font-family:Fredoka,sans-serif;font-weight:600;font-size:20px}
+header img{width:34px;height:34px}
+.hero{background:var(--ink);color:#FFF8EC;padding:44px 0 36px;text-align:center}
+.hero h1{font-family:"Nunito Sans";font-weight:1000;font-size:clamp(34px,7vw,56px);line-height:1.05;margin:0 0 10px;letter-spacing:-.02em}
+.hero h1 span{color:var(--yellow)}
+.hero p{margin:0 auto;max-width:560px;color:#CDD6E4}
+.modes{display:inline-flex;background:#FFFFFF14;border-radius:999px;padding:4px;margin-top:22px;gap:4px}
+.modes button{border:0;background:transparent;color:#FFF8EC;font:700 16px "Nunito Sans";padding:10px 18px;border-radius:999px;cursor:pointer}
+.modes button[aria-pressed="true"]{background:var(--yellow);color:var(--ink)}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0 6px}
+.stat{background:#fff;border:1px solid var(--line);border-radius:18px;padding:14px;text-align:center}
+.stat small{display:block;color:var(--muted);font-size:13px}
+.stat b{font-size:26px;font-weight:1000}
+.bar{height:12px;background:var(--line);border-radius:999px;overflow:hidden;margin:8px 0 22px}
+.bar i{display:block;height:100%;background:var(--green);width:0;transition:width .3s}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:28px}
+@media(max-width:560px){.grid{grid-template-columns:repeat(3,1fr)}.stat b{font-size:21px}}
+.wk{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 4px;cursor:pointer;font:inherit;color:inherit;min-height:66px}
+.wk small{font-size:12px;color:var(--muted)}
+.wk b{font-size:20px;font-weight:900}
+.wk[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.wk[aria-pressed="true"] small{color:#E2F4EA}
+.wk.m{border-top:5px solid #F0C9A0}
+.box{background:#fff;border:1px solid var(--line);border-radius:18px;padding:18px 20px;margin-bottom:16px}
+.box h2{font-size:20px;margin:0 0 6px}
+.actions{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 22px}
+.btn{border:0;border-radius:999px;background:var(--ink);color:#fff;font:700 16px "Nunito Sans";padding:12px 20px;cursor:pointer;text-decoration:none}
+.btn.alt{background:#fff;color:var(--text);border:2px solid var(--line)}
+footer{color:var(--muted);font-size:14px;padding:24px 0 40px}
+footer a{color:inherit}
+@media print{header,.hero .modes,.actions,.box,footer,.stats,.bar{display:none!important}.hero{background:none;color:#000;padding:0 0 10px}.hero p{color:#000}.wk{border:1px solid #999;min-height:54px}.wk[aria-pressed="true"]{background:#ddd;color:#000}}
+</style>
+</head>
+<body>
+<header><div class="in"><a href="index.html"><img src="hamster.png" alt="">Hamsterfrei</a></div></header>
+<section class="hero">
+  <div class="in">
+    <h1>52-Wochen-Challenge<br><span>1.378 € in einem Jahr</span></h1>
+    <p>Jede Woche legst du den Betrag zur Seite und tippst das Feld an. Tipp: Nimm die umgedrehte Version. Dann zahlst du im Januar am meisten und im Dezember fast nichts.</p>
+    <div class="modes" role="group" aria-label="Variante">
+      <button type="button" data-mode="rev" aria-pressed="true">Umgedreht</button>
+      <button type="button" data-mode="norm" aria-pressed="false">Klassisch</button>
+    </div>
+  </div>
+</section>
+<main class="in">
+  <div class="stats">
+    <div class="stat"><small>Gespart</small><b id="saved">0 €</b></div>
+    <div class="stat"><small>Noch offen</small><b id="left">1.378 €</b></div>
+    <div class="stat"><small>Wochen geschafft</small><b id="weeks">0 / 52</b></div>
+  </div>
+  <div class="bar" aria-hidden="true"><i id="prog"></i></div>
+  <div class="grid" id="grid" aria-label="Wochen zum Abhaken"></div>
+  <div class="actions">
+    <button class="btn" type="button" onclick="window.print()">Ausdrucken</button>
+    <button class="btn alt" type="button" id="reset">Zurücksetzen</button>
+  </div>
+  <div class="box">
+    <h2>Warum umgedreht?</h2>
+    <p>Klassisch sparst du in den letzten vier Wochen (Woche 49 bis 52) zusammen 202 €, genau in der Weihnachtszeit. Umgedreht sind es in diesen Wochen nur 10 €. Die Summe bleibt gleich: 1 + 2 + … + 52 = 1.378 €.</p>
+  </div>
+  <div class="box">
+    <h2>Mehr Überblick fürs ganze Jahr?</h2>
+    <p>Das <a href="https://jonabartenbach.gumroad.com/l/haushaltsbuch-2027" rel="noopener">Haushaltsbuch 2027</a> für Excel und Google Sheets zeigt dir jeden Monat, wo dein Geld hingeht.</p>
+  </div>
+  <p style="font-size:14px;color:var(--muted)">Dein Fortschritt wird nur in diesem Browser gespeichert. Keine Anmeldung, keine Daten an uns.</p>
+</main>
+<footer><div class="in"><a href="index.html">Start</a> · <a href="impressum.html">Impressum</a> · <a href="datenschutz.html">Datenschutz</a> · © 2026 Hamsterfrei</div></footer>
+<script>
+(function(){
+  var KEY="hf52v1", st={mode:"rev",done:{}};
+  try{var raw=localStorage.getItem(KEY); if(raw){var o=JSON.parse(raw); if(o&&o.done){st=o;}}}catch(e){}
+  function save(){try{localStorage.setItem(KEY,JSON.stringify(st));}catch(e){}}
+  var grid=document.getElementById("grid");
+  var months=["Jan","Feb","Mär","Apr","Mai","Jun","Jul","Aug","Sep","Okt","Nov","Dez"];
+  function amount(w){return st.mode==="rev"?53-w:w;}
+  function eur(n){return n.toLocaleString("de-DE")+" €";}
+  function render(){
+    grid.innerHTML="";
+    var saved=0,count=0;
+    for(var w=1;w<=52;w++){
+      var a=amount(w), d=!!st.done[w];
+      if(d){saved+=a;count++;}
+      var b=document.createElement("button");
+      b.type="button"; b.className="wk"+(Math.ceil(w*12/52)%2?"":" m");
+      b.setAttribute("aria-pressed",d?"true":"false");
+      b.setAttribute("aria-label","Woche "+w+", "+a+" Euro"+(d?", erledigt":""));
+      b.innerHTML="<small>W"+w+" · "+months[Math.min(11,Math.floor((w-1)*12/52))]+"</small><b>"+a+" €</b>";
+      (function(w){b.onclick=function(){if(st.done[w])delete st.done[w];else st.done[w]=true;save();render();};})(w);
+      grid.appendChild(b);
+    }
+    document.getElementById("saved").textContent=eur(saved);
+    document.getElementById("left").textContent=eur(1378-saved);
+    document.getElementById("weeks").textContent=count+" / 52";
+    document.getElementById("prog").style.width=(saved/1378*100)+"%";
+    document.querySelectorAll(".modes button").forEach(function(x){x.setAttribute("aria-pressed",x.dataset.mode===st.mode?"true":"false");});
+  }
+  document.querySelectorAll(".modes button").forEach(function(x){x.onclick=function(){
+    if(x.dataset.mode===st.mode)return;
+    if(Object.keys(st.done).length&&!confirmSwitch())return;
+    st.mode=x.dataset.mode; st.done={}; save(); render();
+  };});
+  function confirmSwitch(){var el=document.getElementById("saved"); el.textContent="Abgehakte Wochen werden zurückgesetzt"; return true;}
+  document.getElementById("reset").onclick=function(){st.done={};save();render();};
+  render();
+})();
+</script>
+</body>
+</html>
